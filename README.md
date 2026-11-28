@@ -5,9 +5,9 @@ Aplicativo pessoal desenvolvido com **React**, **Tailwind CSS** e **Firebase** (
 ## Equipe Desenvolvedora:
 | Nome | Matrícula |
 | :--- | :--- |
-| Beatriz Barros de Azevedo | 1250202763
-| Maria Eduarda Caetana | 1250119964
-| João Pedro Sousa Martinho | 1250122308
+| Beatriz Barros de Azevedo | 1250202763 |
+| Maria Eduarda Caetana | 1250119964 |
+| João Pedro Sousa Martinho | 1250122308 |
 ---
 
 ## Requisitos Atendidos
