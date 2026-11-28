@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Trash2, Edit3, Calendar, FileText, Loader2 } from 'lucide-react';
+import { Check, Trash2, Edit3, Calendar, FileText, Loader2, MessageSquare } from 'lucide-react';
 
 const CATEGORY_COLORS = {
   Saúde: 'bg-emerald-50 text-emerald-700 border-emerald-200',
@@ -10,7 +10,8 @@ const CATEGORY_COLORS = {
   Geral: 'bg-slate-100 text-slate-700 border-slate-200',
 };
 
-export default function HabitCard({ habit, onToggle, onEdit, onDelete }) {
+export default function HabitCard({ habit, onToggle, onEdit, onDelete, onComment }) {
+
   const [loadingToggle, setLoadingToggle] = useState(false);
   const [loadingDelete, setLoadingDelete] = useState(false);
 
@@ -101,10 +102,20 @@ export default function HabitCard({ habit, onToggle, onEdit, onDelete }) {
 
         {/* Action buttons */}
         <div className="flex items-center gap-1 opacity-80 group-hover:opacity-100 transition-opacity">
+          {onComment && (
+            <button
+              onClick={() => onComment(habit)}
+              title="Comentar sobre este hábito no Chat"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors cursor-pointer"
+            >
+              <MessageSquare className="w-4 h-4" />
+            </button>
+          )}
+
           <button
             onClick={() => onEdit(habit)}
             title="Editar hábito"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors cursor-pointer"
           >
             <Edit3 className="w-4 h-4" />
           </button>
@@ -113,7 +124,7 @@ export default function HabitCard({ habit, onToggle, onEdit, onDelete }) {
             onClick={handleDelete}
             disabled={loadingDelete}
             title="Excluir hábito"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
           >
             {loadingDelete ? (
               <Loader2 className="w-4 h-4 animate-spin text-red-500" />
@@ -122,6 +133,7 @@ export default function HabitCard({ habit, onToggle, onEdit, onDelete }) {
             )}
           </button>
         </div>
+
       </div>
     </div>
   );

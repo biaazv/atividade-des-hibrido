@@ -4,6 +4,7 @@ import { useAuth } from './contexts/useAuth';
 import Navbar from './components/Navbar';
 import FirebaseBanner from './components/FirebaseBanner';
 import Dashboard from './pages/Dashboard';
+import ChatPage from './pages/ChatPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import { Loader2 } from 'lucide-react';
@@ -11,6 +12,13 @@ import { Loader2 } from 'lucide-react';
 function MainContent() {
   const { currentUser, isFirebaseConfigured, loading } = useAuth();
   const [authView, setAuthView] = useState('login'); // 'login' | 'register'
+  const [currentTab, setCurrentTab] = useState('habits'); // 'habits' | 'chat'
+  const [chatSelectedHabit, setChatSelectedHabit] = useState(null);
+
+  function handleCommentOnHabit(habit) {
+    setChatSelectedHabit(habit);
+    setCurrentTab('chat');
+  }
 
   if (loading) {
     return (
@@ -26,12 +34,21 @@ function MainContent() {
       {/* Banner de aviso caso o .env não esteja configurado */}
       {!isFirebaseConfigured && <FirebaseBanner />}
 
-      {/* Se o usuário estiver autenticado, exibe Navbar + Dashboard */}
+      {/* Se o usuário estiver autenticado, exibe Navbar + Conteúdo da aba */}
       {currentUser ? (
         <>
-          <Navbar />
+          <Navbar currentTab={currentTab} onSelectTab={setCurrentTab} />
           <div className="flex-1">
-            <Dashboard />
+            {currentTab === 'habits' ? (
+              <Dashboard onCommentOnHabit={handleCommentOnHabit} />
+            ) : (
+              <ChatPage
+                key={chatSelectedHabit ? chatSelectedHabit.id : 'chat'}
+                selectedHabitForChat={chatSelectedHabit}
+                onClearSelectedHabit={() => setChatSelectedHabit(null)}
+              />
+
+            )}
           </div>
         </>
       ) : (
@@ -47,6 +64,7 @@ function MainContent() {
     </div>
   );
 }
+
 
 export default function App() {
   return (

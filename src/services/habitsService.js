@@ -63,10 +63,8 @@ export async function createHabit(userId, habitData) {
     title: habitData.title.trim(),
     category: habitData.category || 'Geral',
     frequency: habitData.frequency || 'Diário',
-    targetDays: habitData.targetDays || 1,
     notes: habitData.notes || '',
     completed: false,
-    completedDates: [],
     createdAt: serverTimestamp(),
   };
 
@@ -81,14 +79,13 @@ export async function toggleHabitCompletion(habitId, currentStatus) {
   if (!db) throw new Error('Banco de dados não disponível');
 
   const habitRef = doc(db, COLLECTION_NAME, habitId);
-  const today = new Date().toISOString().split('T')[0];
 
   await updateDoc(habitRef, {
     completed: !currentStatus,
-    lastCompletedDate: !currentStatus ? today : null,
     updatedAt: serverTimestamp(),
   });
 }
+
 
 /**
  * Atualiza os dados de um hábito existente

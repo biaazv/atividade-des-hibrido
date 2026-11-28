@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useAuth } from '../contexts/useAuth';
-import { LogOut, CheckCircle2, Loader2, KeyRound } from 'lucide-react';
+import { LogOut, CheckCircle2, Loader2, KeyRound, MessageSquare, ListTodo } from 'lucide-react';
 
-export default function Navbar() {
+export default function Navbar({ currentTab = 'habits', onSelectTab }) {
   const { currentUser, logout, resetPassword } = useAuth();
   const [loggingOut, setLoggingOut] = useState(false);
   const [resettingPassword, setResettingPassword] = useState(false);
+
 
   async function handleLogout() {
     try {
@@ -47,11 +48,39 @@ export default function Navbar() {
           <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
             <CheckCircle2 className="w-6 h-6" />
           </div>
-          <div>
+          <div className="hidden sm:block">
             <h1 className="text-lg font-bold text-slate-900 leading-none">HabitFlow</h1>
             <span className="text-xs text-slate-500 font-medium">Controle de Hábitos</span>
           </div>
         </div>
+
+        {/* Abas de Navegação */}
+        {currentUser && onSelectTab && (
+          <nav className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200/80">
+            <button
+              onClick={() => onSelectTab('habits')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                currentTab === 'habits'
+                  ? 'bg-white text-indigo-600 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <ListTodo className="w-4 h-4" />
+              <span>Hábitos</span>
+            </button>
+            <button
+              onClick={() => onSelectTab('chat')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                currentTab === 'chat'
+                  ? 'bg-white text-indigo-600 shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              <MessageSquare className="w-4 h-4" />
+              <span>Chat</span>
+            </button>
+          </nav>
+        )}
 
         {/* User profile & Logout */}
         {currentUser && (

@@ -14,8 +14,9 @@ import { Plus, Search, Filter, Sparkles, Loader2 } from 'lucide-react';
 
 const CATEGORIES = ['Todas', 'Saúde', 'Estudos', 'Produtividade', 'Fitness', 'Finanças', 'Geral'];
 
-export default function Dashboard() {
+export default function Dashboard({ onCommentOnHabit }) {
   const { currentUser } = useAuth();
+
   const [habits, setHabits] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -111,7 +112,7 @@ export default function Dashboard() {
         <div>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 flex items-center gap-2">
             <span>Olá, {userName}!</span>
-            <span className="inline-block animate-bounce">👋</span>
+            {/* <span className="inline-block animate-bounce">👋</span> */}
           </h2>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
             Aqui está o resumo dos seus hábitos pessoais hoje.
@@ -222,8 +223,10 @@ export default function Dashboard() {
               onToggle={handleToggle}
               onEdit={handleOpenEdit}
               onDelete={handleDelete}
+              onComment={onCommentOnHabit}
             />
           ))}
+
         </div>
       ) : habits.length === 0 ? (
         /* Estado vazio inicial */
